@@ -1,0 +1,64 @@
+name: 'SnapAPI Screenshot'
+description: 'Take screenshots of web pages in your CI/CD pipeline using SnapAPI'
+author: 'Sleywill'
+branding:
+  icon: 'camera'
+  color: 'blue'
+
+inputs:
+  url:
+    description: 'URL to capture'
+    required: true
+  api-key:
+    description: 'SnapAPI API key (get one free at https://snapapi.pics)'
+    required: true
+  output:
+    description: 'Output file path'
+    required: false
+    default: 'screenshot.png'
+  format:
+    description: 'Image format: png, jpeg, webp, avif'
+    required: false
+    default: 'png'
+  width:
+    description: 'Viewport width'
+    required: false
+    default: '1280'
+  height:
+    description: 'Viewport height'
+    required: false
+    default: '800'
+  full-page:
+    description: 'Capture full scrollable page'
+    required: false
+    default: 'false'
+  quality:
+    description: 'Image quality (1-100, for jpeg/webp/avif)'
+    required: false
+    default: '80'
+  delay:
+    description: 'Delay before capture in ms'
+    required: false
+    default: '0'
+  block-ads:
+    description: 'Block advertisements'
+    required: false
+    default: 'false'
+  block-cookie-banners:
+    description: 'Hide cookie consent banners'
+    required: false
+    default: 'false'
+  dark-mode:
+    description: 'Emulate dark mode'
+    required: false
+    default: 'false'
+
+outputs:
+  file:
+    description: 'Path to the saved screenshot'
+  size:
+    description: 'File size in bytes'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
